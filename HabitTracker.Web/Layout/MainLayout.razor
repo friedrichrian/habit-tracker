@@ -1,0 +1,48 @@
+@inherits LayoutComponentBase
+@using HabitTracker.Web.Auth
+@inject CustomAuthStateProvider AuthStateProvider
+@inject NavigationManager NavigationManager
+
+<div class="page @ThemeClass">
+    <div class="sidebar">
+        <NavMenu />
+    </div>
+
+    <main>
+        <div class="top-row px-4 auth">
+            <AuthorizeView>
+                <Authorized>
+                    <span class="greeting">Hello, @context.User.Identity?.Name!</span>
+                    <button class="btn btn-link" @onclick="Logout">Log out</button>
+                </Authorized>
+                <NotAuthorized>
+                    <a href="login">Log in</a>
+                    <a href="register">Register</a>
+                </NotAuthorized>
+            </AuthorizeView>
+            <button class="btn btn-icon theme-toggle" @onclick="ToggleTheme">
+                @if(IsDarkMode) { <span>☀️</span> } else { <span>🌙</span> }
+            </button>
+        </div>
+
+        <article class="content px-4">
+            @Body
+        </article>
+    </main>
+</div>
+
+@code {
+    private bool IsDarkMode = true;
+    private string ThemeClass => IsDarkMode ? "dark-theme" : "light-theme";
+
+    private async Task Logout()
+    {
+        await AuthStateProvider.LogoutAsync();
+        NavigationManager.NavigateTo("login");
+    }
+
+    private void ToggleTheme()
+    {
+        IsDarkMode = !IsDarkMode;
+    }
+}

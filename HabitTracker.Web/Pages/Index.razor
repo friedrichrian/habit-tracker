@@ -1,0 +1,45 @@
+@page "/"
+@attribute [Authorize]
+@using HabitTracker.Shared.DTOs.Analytics
+@using HabitTracker.Web.Services
+@inject ApiClient ApiClient
+
+<PageTitle>Dashboard</PageTitle>
+
+<h1>Today's Dashboard</h1>
+<p>Welcome back! Here is a summary of your habit tracker.</p>
+
+@if (summary == null)
+{
+    <p><em>Loading your analytics...</em></p>
+}
+else
+{
+    <div class="dashboard-grid">
+        <div class="stat-card">
+            <h4>Total Habits</h4>
+            <div class="stat-value">@summary.TotalHabits</div>
+        </div>
+        <div class="stat-card">
+            <h4>Completed Today</h4>
+            <div class="stat-value text-success">@summary.CompletedToday</div>
+        </div>
+        <div class="stat-card">
+            <h4>Longest Streak</h4>
+            <div class="stat-value text-warning">@summary.LongestActiveStreak 🔥</div>
+        </div>
+        <div class="stat-card">
+            <h4>7-Day Success</h4>
+            <div class="stat-value text-info">@summary.Last7DaysCompletionRate%</div>
+        </div>
+    </div>
+}
+
+@code {
+    private AnalyticsSummaryDto? summary;
+
+    protected override async Task OnInitializedAsync()
+    {
+        summary = await ApiClient.GetAnalyticsSummaryAsync();
+    }
+}

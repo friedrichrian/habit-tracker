@@ -1,0 +1,52 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HabitTracker.Domain", "HabitTracker.Domain\HabitTracker.Domain.csproj", "{2512851A-EC52-450B-9CCC-411F0CFE004F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HabitTracker.Application", "HabitTracker.Application\HabitTracker.Application.csproj", "{EC97E2D0-C260-4100-A82E-979459CB3051}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HabitTracker.Infrastructure", "HabitTracker.Infrastructure\HabitTracker.Infrastructure.csproj", "{9EDDD713-9EAF-4657-94C1-3414C44377FB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HabitTracker.Shared", "HabitTracker.Shared\HabitTracker.Shared.csproj", "{C9F07667-959A-42FC-8CA3-A4B7C79A5210}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HabitTracker.API", "HabitTracker.API\HabitTracker.API.csproj", "{839D28FB-69DB-470B-B123-D73B4DABB59C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HabitTracker.Web", "HabitTracker.Web\HabitTracker.Web.csproj", "{CBAD60B1-2F4F-4523-8924-1D79C144908D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2512851A-EC52-450B-9CCC-411F0CFE004F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2512851A-EC52-450B-9CCC-411F0CFE004F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2512851A-EC52-450B-9CCC-411F0CFE004F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2512851A-EC52-450B-9CCC-411F0CFE004F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EC97E2D0-C260-4100-A82E-979459CB3051}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EC97E2D0-C260-4100-A82E-979459CB3051}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EC97E2D0-C260-4100-A82E-979459CB3051}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EC97E2D0-C260-4100-A82E-979459CB3051}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9EDDD713-9EAF-4657-94C1-3414C44377FB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9EDDD713-9EAF-4657-94C1-3414C44377FB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9EDDD713-9EAF-4657-94C1-3414C44377FB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9EDDD713-9EAF-4657-94C1-3414C44377FB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C9F07667-959A-42FC-8CA3-A4B7C79A5210}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C9F07667-959A-42FC-8CA3-A4B7C79A5210}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C9F07667-959A-42FC-8CA3-A4B7C79A5210}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C9F07667-959A-42FC-8CA3-A4B7C79A5210}.Release|Any CPU.Build.0 = Release|Any CPU
+		{839D28FB-69DB-470B-B123-D73B4DABB59C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{839D28FB-69DB-470B-B123-D73B4DABB59C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{839D28FB-69DB-470B-B123-D73B4DABB59C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{839D28FB-69DB-470B-B123-D73B4DABB59C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CBAD60B1-2F4F-4523-8924-1D79C144908D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CBAD60B1-2F4F-4523-8924-1D79C144908D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CBAD60B1-2F4F-4523-8924-1D79C144908D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CBAD60B1-2F4F-4523-8924-1D79C144908D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,117 @@
+@page "/habits"
+@attribute [Authorize]
+@using HabitTracker.Shared.DTOs.Habits
+@using HabitTracker.Domain.Enums
+@using HabitTracker.Web.Services
+@inject ApiClient ApiClient
+
+<PageTitle>Manage Habits</PageTitle>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>My Habits</h1>
+    <button class="btn btn-primary" @onclick="ShowCreateForm">+ New Habit</button>
+</div>
+
+@if (habits == null)
+{
+    <p>Loading your habits...</p>
+}
+else if (!habits.Any())
+{
+    <div class="alert alert-info">You haven't created any habits yet. Start by adding one!</div>
+}
+else
+{
+    <div class="habit-list">
+        @foreach (var habit in habits)
+        {
+            <div class="habit-card" style="border-left: 5px solid @habit.ColorTag;">
+                <div class="d-flex justify-content-between">
+                    <h5>@habit.Name</h5>
+                    <span class="badge bg-secondary">@habit.Frequency.ToString()</span>
+                </div>
+                <p class="text-muted mb-0">@habit.Description</p>
+            </div>
+        }
+    </div>
+}
+
+@if (showForm)
+{
+    <div class="modal d-block" tabindex="-1" style="background: rgba(0,0,0,0.5);">
+        <div class="modal-dialog">
+            <div class="modal-content" style="background-color: var(--card-bg);">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Create Habit</h5>
+                    <button type="button" class="btn-close" @onclick="CloseForm"></button>
+                </div>
+                <div class="modal-body">
+                    <EditForm Model="newHabit" OnValidSubmit="HandleCreate">
+                        <DataAnnotationsValidator />
+                        <div class="mb-3">
+                            <label>Name</label>
+                            <InputText @bind-Value="newHabit.Name" class="form-control" />
+                        </div>
+                        <div class="mb-3">
+                            <label>Description</label>
+                            <InputText @bind-Value="newHabit.Description" class="form-control" />
+                        </div>
+                        <div class="mb-3">
+                            <label>Color Tag</label>
+                            <InputText @bind-Value="newHabit.ColorTag" type="color" class="form-control form-control-color" />
+                        </div>
+                        <div class="mb-3">
+                            <label>Frequency</label>
+                            <InputSelect @bind-Value="newHabit.Frequency" class="form-select">
+                                @foreach (var freq in Enum.GetValues(typeof(HabitFrequency)))
+                                {
+                                    <option value="@freq">@freq.ToString()</option>
+                                }
+                            </InputSelect>
+                        </div>
+                        <div class="mt-4 text-end">
+                            <button type="button" class="btn btn-secondary me-2" @onclick="CloseForm">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Save Habit</button>
+                        </div>
+                    </EditForm>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private List<HabitDto>? habits;
+    private bool showForm;
+    private CreateHabitRequest newHabit = new("", "", "#0d6efd", HabitFrequency.Daily, DayOfWeekFlags.Everyday);
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadHabits();
+    }
+
+    private async Task LoadHabits()
+    {
+        habits = await ApiClient.GetHabitsAsync();
+    }
+
+    private void ShowCreateForm()
+    {
+        newHabit = new("", "", "#0d6efd", HabitFrequency.Daily, DayOfWeekFlags.Everyday);
+        showForm = true;
+    }
+
+    private void CloseForm()
+    {
+        showForm = false;
+    }
+
+    private async Task HandleCreate()
+    {
+        // TODO: Update ApiClient to include CreateHabitAsync
+        // For now, assume it's added.
+        // await ApiClient.CreateHabitAsync(newHabit);
+        await LoadHabits();
+        CloseForm();
+    }
+}

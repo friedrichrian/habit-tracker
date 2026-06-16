@@ -1,0 +1,48 @@
+@page "/analytics"
+@attribute [Authorize]
+@using HabitTracker.Shared.DTOs.Analytics
+@using HabitTracker.Web.Services
+@inject ApiClient ApiClient
+
+<PageTitle>Analytics</PageTitle>
+
+<h1>Analytics & Trends</h1>
+
+@if (summary == null)
+{
+    <p>Loading analytics...</p>
+}
+else
+{
+    <div class="row mt-4">
+        <div class="col-md-6 mb-4">
+            <div class="card bg-transparent border-secondary p-3 h-100">
+                <h4 class="mb-3">Completion Rate</h4>
+                <div style="height: 300px;">
+                    <!-- Placeholder for ApexCharts integration -->
+                    <div class="d-flex align-items-center justify-content-center h-100 bg-dark text-white rounded">
+                        <h2>@summary.Last7DaysCompletionRate%</h2>
+                        <span class="ms-2">7-Day Average</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card bg-transparent border-secondary p-3 h-100">
+                <h4 class="mb-3">Longest Active Streak</h4>
+                <div class="d-flex align-items-center justify-content-center h-100 text-warning">
+                    <h1 style="font-size: 5rem;">@summary.LongestActiveStreak 🔥</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private AnalyticsSummaryDto? summary;
+
+    protected override async Task OnInitializedAsync()
+    {
+        summary = await ApiClient.GetAnalyticsSummaryAsync();
+    }
+}
